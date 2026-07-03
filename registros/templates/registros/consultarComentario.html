@@ -1,0 +1,42 @@
+{% extends "inicio/encabezado.html" %}
+{% load static %}
+{% block titulo %} Comentarios {% endblock %}
+{% block nombre_pagina %} Comentarios {% endblock %}
+
+{% block ruta_imagen %}
+<img src="{% static 'inicio/images/registrar.png' %}">
+{% endblock %}
+
+{% block encabezado_pagina %}
+<div class="page-header">
+    <div class="page-title">
+        <h3>Comentarios
+        <small>Lista de Comentarios</small></h3>
+    </div>
+</div>
+{% endblock %}
+
+{% block contenido %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Mensaje</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for comentario in comentarios %}
+        <tr>
+            <td>{{ comentario.usuario }}</td>
+            <td>{{ comentario.mensaje }}</td>
+            <td>Editar</td>
+            <td>Eliminar</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
