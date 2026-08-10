@@ -32,8 +32,33 @@ urlpatterns = [
     path('contacto/', views_registros.contacto, name='contacto'),
     path('formulario/', formulario, name='formulario'),
     path('ejemplo/', ejemplo, name='ejemplo'),
-    path('registrar/',views_registros.registrar,name="Registrar"),
-    path('consultarComentario/', views_registros.consultarComentario, name="ConsultarComentario")
+    path('registrar/', views_registros.registrar, name="Registrar"),
+    path('consultarComentario/', views_registros.consultarComentario, name="ConsultarComentario"),
+    path('eliminarComentario/<int:id>/', views_registros.eliminarComentarioContacto, name='EliminarComentarioContacto'),
+    path('editarComentario/<int:id>/', views_registros.editarComentarioContacto, name='EditarComentarioContacto'),
+    path('consultas/', views_registros.consultas, name='Consultas'),
+    path('consultas1/', views_registros.consultar1, name="Consultas1"),
+    path('consultas2/', views_registros.consultar2, name="Consultas2"),
+    path('consultas3/', views_registros.consultar3, name="Consultas3"),
+    path('consultas4/', views_registros.consultar4, name="Consultas4"),
+    path('consultas5/', views_registros.consultar5, name="Consultas5"),
+
+    
+    # Consultas ORM sobre ComentarioContacto
+    path('comentarios_rango/', views_registros.comentarios_por_rango_fechas, name='ComentariosRango'),
+    path('comentarios_expresion/', views_registros.comentarios_por_expresion, name='ComentariosExpresion'),
+    path('comentarios_usuario/', views_registros.comentarios_por_usuario, name='ComentariosUsuario'),
+    path('comentarios_fecha/', views_registros.comentarios_ordenados_fecha, name='ComentariosFecha'),
+    path('comentarios_excluyentes/', views_registros.comentarios_excluyentes, name='ComentariosExcluyentes'),
+    
+    # Consultas SQL sobre ComentarioContacto
+    path('comentarios_sql_rango/', views_registros.comentarios_sql_rango_fechas, name='ComentariosSQLRango'),
+    path('comentarios_sql_expresion/', views_registros.comentarios_sql_expresion, name='ComentariosSQLExpresion'),
+    path('comentarios_sql_usuario/', views_registros.comentarios_sql_usuario, name='ComentariosSQLUsuario'),
+    path('comentarios_sql_fecha/', views_registros.comentarios_sql_ordenados, name='ComentariosSQLFecha'),
+    path('comentarios_sql_excluyentes/', views_registros.comentarios_sql_excluyentes, name='ComentariosSQLExcluyentes'),
+
+    path('subir/', views_registros.archivos, name='subir'),
 ]
 
 if settings.DEBUG:

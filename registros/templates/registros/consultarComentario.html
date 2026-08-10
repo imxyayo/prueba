@@ -23,6 +23,7 @@
         <tr>
             <th>Usuario</th>
             <th>Mensaje</th>
+            <th>Fecha</th>
             <th></th>
             <th></th>
         </tr>
@@ -32,8 +33,13 @@
         <tr>
             <td>{{ comentario.usuario }}</td>
             <td>{{ comentario.mensaje }}</td>
-            <td>Editar</td>
-            <td>Eliminar</td>
+            <td>{{ comentario.created }}</td>
+            <td>
+                <a href="{% url 'EditarComentarioContacto' comentario.id %}" class="btn btn-warning btn-xs">Editar</a>
+            </td>
+            <td>
+                <a href="{% url 'EliminarComentarioContacto' comentario.id %}" class="btn btn-danger btn-xs">Eliminar</a>
+            </td>
         </tr>
         {% endfor %}
     </tbody>
